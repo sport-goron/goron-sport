@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a2a6b">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GORON SPORT">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>GORON SPORT</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,800&family=Barlow:wght@400;500;600&display=swap">
 <style>
@@ -111,6 +118,44 @@ header small{font:600 12px var(--bd);letter-spacing:1.5px;color:var(--green)}
 .tour{background:linear-gradient(160deg,rgba(10,42,107,.78),rgba(18,59,148,.58));border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .n,:root:not([data-theme="light"]) .row{background:rgba(16,37,83,.5);border-color:rgba(255,255,255,.1)}}
 .si{width:26px;height:26px;border-radius:7px;flex:none}.si.r{border-radius:50%}
+
+/* scoreboard + results */
+#board{margin-top:16px;padding:16px;border-radius:22px;color:#fff;background:linear-gradient(160deg,rgba(7,15,38,.92),rgba(14,36,92,.85));border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 8px 26px rgba(7,15,38,.35)}
+#board .bl{font:600 11px var(--bd);letter-spacing:1.6px;color:#7bf04f}
+#board .bt{font:700 21px/1.15 var(--hd);margin:6px 0 12px}
+#board .bd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#board .bd div{background:#060b1c;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 0 6px;text-align:center}
+#board .bd b{display:block;font:700 30px/1 ui-monospace,Menlo,Consolas,monospace;color:#7bf04f;text-shadow:0 0 12px rgba(123,240,79,.55)}
+#board .bd i{display:block;font:600 10px var(--bd);font-style:normal;letter-spacing:1px;opacity:.7;margin-top:4px}
+.res{margin-bottom:10px;padding:12px 14px;border-radius:22px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.75);box-shadow:0 4px 18px rgba(10,31,79,.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.res .rh{font-size:12px;font-weight:600;color:var(--mut)}
+.res .rm{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:8px}
+.res .tm{font:700 18px/1.15 var(--hd)}.res .tm.r{text-align:right}
+.res .sc{font:700 24px ui-monospace,Menlo,Consolas,monospace;background:#060b1c;color:#7bf04f;padding:6px 12px;border-radius:12px;text-shadow:0 0 10px rgba(123,240,79,.5)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .res{background:rgba(16,37,83,.5);border-color:rgba(255,255,255,.1)}}
+
+/* actions, schedule, bracket */
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn.mini{padding:8px 14px;font-size:14px;text-decoration:none;display:inline-block}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:112px;background:rgba(10,31,79,.92);color:#fff;padding:10px 16px;border-radius:16px;z-index:20;font-size:14px}
+.seg{display:inline-flex;background:rgba(11,79,179,.1);border-radius:16px;padding:3px;margin-bottom:10px}
+.seg button{border:0;background:none;padding:7px 16px;border-radius:13px;font-weight:600;font-size:14px;color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--blue);box-shadow:0 1px 4px rgba(10,31,79,.2)}
+.mdate{font:700 18px var(--hd);margin:12px 2px 6px}
+.mt{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:16px;margin-bottom:8px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.mt b{font:700 15px ui-monospace,Menlo,Consolas,monospace;color:var(--blue)}
+.mt span{flex:1;font-weight:600}
+.mt i{font-style:normal;font-size:12px;color:var(--mut)}
+.mt em{font:700 14px ui-monospace,Menlo,Consolas,monospace;font-style:normal;background:#060b1c;color:#7bf04f;padding:3px 8px;border-radius:9px}
+.bk{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.bk::-webkit-scrollbar{display:none}
+.bk .col{flex:0 0 200px;display:flex;flex-direction:column;justify-content:space-around;gap:10px}
+.bk .ch{font:700 15px var(--hd);text-transform:uppercase;color:var(--mut)}
+.bm{border-radius:14px;overflow:hidden;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.bm div{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;font-weight:600;font-size:14px}
+.bm div+div{border-top:1px solid var(--line)}
+.bm .w{background:rgba(79,209,42,.22)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mt,:root:not([data-theme="light"]) .bm{background:rgba(16,37,83,.5);border-color:rgba(255,255,255,.1)}}
 </style>
 </head>
 <body>
@@ -128,6 +173,7 @@ header small{font:600 12px var(--bd);letter-spacing:1.5px;color:var(--green)}
 <p data-tg="Барои рушди варзиш ва дастгирии варзишгарони ноҳия!" data-ru="Для развития спорта и поддержки спортсменов района!">Барои рушди варзиш ва дастгирии варзишгарони ноҳия!</p>
 <button class="btn" data-go="1" data-tg="Бештар донед" data-ru="Узнать больше">Бештар донед</button>
 </div>
+<div id="board" hidden></div>
 <h3 data-tg="Намудҳои варзиш" data-ru="Виды спорта">Намудҳои варзиш</h3>
 <div class="chips" role="group" aria-label="Sports">
 <button data-s="football" aria-pressed="false"><i>⚽</i><span data-tg="Футбол" data-ru="Футбол">Футбол</span></button>
@@ -155,6 +201,11 @@ header small{font:600 12px var(--bd);letter-spacing:1.5px;color:var(--green)}
 <section class="tab" id="t2">
 <h3 data-tg="Турнирҳо ва чорабиниҳо" data-ru="Турниры и мероприятия">Турнирҳо ва чорабиниҳо</h3>
 <div id="tl"></div>
+<h3 data-tg="Ҷадвали бозиҳо" data-ru="Расписание матчей">Ҷадвали бозиҳо</h3>
+<div class="seg" id="seg"><button data-v="s" aria-pressed="true" data-tg="Ҷадвал" data-ru="Расписание">Ҷадвал</button><button data-v="b" aria-pressed="false" data-tg="Плей-офф" data-ru="Плей-офф">Плей-офф</button></div>
+<div id="ms"></div>
+<h3 data-tg="Натиҷаҳо" data-ru="Результаты">Натиҷаҳо</h3>
+<div id="rs"></div>
 </section>
 
 <section class="tab" id="t3">
@@ -195,7 +246,7 @@ var D=[
 {type:'news',date:'28.11.2026',sport:'volley',to:'2',title_tg:'Эълон: турнири якрӯзаи Ҷамоати Горон оид ба волейбол — 19.12.2026',title_ru:'Анонс: однодневный турнир Джамоата Горон по волейболу — 19.12.2026'},
 {type:'news',date:'28.11.2026',sport:'volley',to:'2',title_tg:'Сабти ном барои кӯдакони 14–18-сола то 01.12.2026',title_ru:'Регистрация детей 14–18 лет на волейбольный турнир — заявки до 01.12.2026'},
 {type:'tour',date:'22.11.2026',sport:'',title_tg:'Лексия (семинар) барои ҷавонон',title_ru:'Лекция (семинар) для молодёжи',time:'19:00',place:'ул. Угрешская, 2, стр. 33 (каб. 115, актовый зал)',note_tg:'Аз 16 то 35-сола; то 18-сола — бо ҳамроҳии шахси калонсол. Дер накунед! Ташкилкунанда: ТҶО «НУР».',note_ru:'Возраст от 16 до 35 лет; младше 18 — с совершеннолетним сопровождающим. Просим не опаздывать! Организатор: РОО «НУР».',link:'https://forms.yandex.ru/u/6ada5d715057b22004180259'},
-{type:'tour',date:'19.12.2026',sport:'volley',title_tg:'Турнири якрӯзаи Ҷамоати Горон оид ба волейбол',title_ru:'Однодневный турнир Джамоата Горон по волейболу',time:'10:00 – 20:00',place:'Москва, Новомосковский адм. округ, Филимонковский район, пос. Птичное, Центральная ул., 102',note_tg:'Шакл: турнири якрӯза. Дастаҳо: 6 мардона ва 2 занона. Ҳиссаи даста: 40 000 рубл. Вуруд барои тамошобинон: 300 рубл.',note_ru:'Формат: однодневный турнир. Команды: 6 мужских и 2 женские. Взнос от команды: 40 000 ₽. Вход для зрителей: 300 ₽.',img:POSTER_VB,phone:'+7 977 841-04-04',who:'Туймамадов Итиёрбек (WhatsApp, Telegram, MAX)',link:''},
+{type:'tour',board:'1',date:'19.12.2026',sport:'volley',title_tg:'Турнири якрӯзаи Ҷамоати Горон оид ба волейбол',title_ru:'Однодневный турнир Джамоата Горон по волейболу',time:'10:00 – 20:00',place:'Москва, Новомосковский адм. округ, Филимонковский район, пос. Птичное, Центральная ул., 102',note_tg:'Шакл: турнири якрӯза. Дастаҳо: 6 мардона ва 2 занона. Ҳиссаи даста: 40 000 рубл. Вуруд барои тамошобинон: 300 рубл.',note_ru:'Формат: однодневный турнир. Команды: 6 мужских и 2 женские. Взнос от команды: 40 000 ₽. Вход для зрителей: 300 ₽.',img:POSTER_VB,phone:'+7 977 841-04-04',who:'Туймамадов Итиёрбек (WhatsApp, Telegram, MAX)',link:''},
 {type:'tour',date:'01.12.2026',sport:'volley',title_tg:'Сабти ном барои кӯдакони 14–18-сола ба турнири волейбол',title_ru:'Регистрация детей 14–18 лет на волейбольный турнир',note_tg:'Имкони алоҳида барои варзишгарони ҷавон: барои иштирок дар турнири 19.12.2026 ариза диҳед. Мӯҳлати қабули ариза — қатъиян то 01.12.2026.',note_ru:'Отдельная возможность для юных спортсменов: подайте заявку на участие в турнире 19.12.2026. Срок приёма заявок — строго до 01.12.2026.',img:POSTER_KIDS,phone:'8 (925) 420-97-97',who:'Шосаворбеков Шодон (WhatsApp, Telegram, MAX)',link:''}
 ];
 function csv(t){var r=[],row=[],c='',q=false,i,ch;
@@ -209,7 +260,29 @@ return r.filter(function(x){return x.join('').trim()}).map(function(x){var o={};
 function pd(s){var m=(s||'').split('.');return new Date(m[2],m[1]-1,m[0])}
 function T(x){return (L==='ru'&&x.title_ru)||x.title_tg||x.title_ru||''}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function tourHtml(x,s){return '<div class="tour">'+(x.img&&!s?'<img class="poster" alt="Афиша" src="'+x.img+'">':'')+'<div class="w"><span>📅 '+esc(x.date)+'</span>'+(x.time?'<span>🕒 '+esc(x.time)+'</span>':'')+'</div><h4>'+esc(T(x))+'</h4>'+(x.place?'<p>📍 '+esc(x.place)+'</p>':'')+((L==='ru'&&x.note_ru)||x.note_tg||x.note_ru?'<p>ℹ️ '+esc((L==='ru'&&x.note_ru)||x.note_tg||x.note_ru)+'</p>':'')+(x.phone?'<p>📞 <a href="tel:'+esc(x.phone.replace(/[^+\d]/g,''))+'" style="color:inherit">'+esc(x.phone)+'</a>'+(x.who?' — '+esc(x.who):'')+'</p>':'')+(/^https?:\/\//.test(x.link||'')?'<a class="btn" target="_blank" rel="noopener" href="'+esc(x.link)+'">'+(L==='tg'?'Бақайдгирӣ':'Записаться')+'</a>':'')+'</div>'}
+function tourHtml(x,s){return '<div class="tour">'+(x.img&&!s?'<img class="poster" alt="Афиша" src="'+x.img+'">':'')+'<div class="w"><span>📅 '+esc(x.date)+'</span>'+(x.time?'<span>🕒 '+esc(x.time)+'</span>':'')+'</div><h4>'+esc(T(x))+'</h4>'+(x.place?'<p>📍 '+esc(x.place)+'</p>':'')+((L==='ru'&&x.note_ru)||x.note_tg||x.note_ru?'<p>ℹ️ '+esc((L==='ru'&&x.note_ru)||x.note_tg||x.note_ru)+'</p>':'')+(x.phone?'<p>📞 <a href="tel:'+esc(x.phone.replace(/[^+\d]/g,''))+'" style="color:inherit">'+esc(x.phone)+'</a>'+(x.who?' — '+esc(x.who):'')+'</p>':'')+(/^https?:\/\//.test(x.link||'')?'<a class="btn" target="_blank" rel="noopener" href="'+esc(x.link)+'">'+(L==='tg'?'Бақайдгирӣ':'Записаться')+'</a>':'')+(s?'':acts(x))+'</div>'}
+var MV='s';
+function toast(m){var d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(function(){d.remove()},2200)}
+function ics(s){return String(s||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n')}
+function calFor(x){var dm=(x.date||'').split('.');if(dm.length!=3){toast('—');return}
+var pad=function(n){return String(n).padStart(2,'0')},tt=(x.time||'').match(/\d{1,2}:\d{2}/g)||[];
+function z(d){return d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate())+'T'+pad(d.getUTCHours())+pad(d.getUTCMinutes())+'00Z'}
+var o=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//GORON SPORT//RU','BEGIN:VEVENT','UID:'+Date.now()+'@goron-sport','DTSTAMP:'+z(new Date())];
+function mk(s){var a=s.split(':');return new Date(dm[2]+'-'+pad(dm[1])+'-'+pad(dm[0])+'T'+pad(a[0])+':'+a[1]+':00+03:00')}
+if(tt.length){var s0=mk(tt[0]),e0=tt[1]?mk(tt[1]):new Date(+s0+7200000);o.push('DTSTART:'+z(s0),'DTEND:'+z(e0))}else{o.push('DTSTART;VALUE=DATE:'+dm[2]+pad(dm[1])+pad(dm[0]))}
+o.push('SUMMARY:'+ics(T(x)));if(x.place)o.push('LOCATION:'+ics(x.place));
+var nt=(L==='ru'&&x.note_ru)||x.note_tg||x.note_ru||'';if(nt)o.push('DESCRIPTION:'+ics(nt));
+o.push('BEGIN:VALARM','TRIGGER:-PT1H','ACTION:DISPLAY','DESCRIPTION:GORON SPORT','END:VALARM','END:VEVENT','END:VCALENDAR');
+var a=document.createElement('a');a.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(o.join('\r\n'));a.download='goron-sport.ics';document.body.appendChild(a);a.click();a.remove()}
+function shareIt(x){var u=location.href.split('#')[0],tx=T(x)+' · '+x.date+(x.time?' '+x.time:'');
+if(navigator.share){navigator.share({title:'GORON SPORT',text:tx,url:u}).catch(function(){})}
+else if(navigator.clipboard){navigator.clipboard.writeText(tx+' '+u).then(function(){toast(L==='tg'?'Пайванд нусха шуд':'Ссылка скопирована')}).catch(function(){})}}
+function acts(x){return '<div class="acts">'+(x.place?'<a class="btn mini" target="_blank" rel="noopener" href="https://yandex.ru/maps/?text='+encodeURIComponent(x.place)+'">🧭 '+(L==='tg'?'Роҳ':'Маршрут')+'</a>':'')+'<button class="btn mini" data-act="cal" data-k="'+D.indexOf(x)+'">📅 '+(L==='tg'?'Ба тақвим':'В календарь')+'</button><button class="btn mini" data-act="sh" data-k="'+D.indexOf(x)+'">↗ '+(L==='tg'?'Мубодила':'Поделиться')+'</button></div>'}
+function bm(x){var s=(x.score||'').split(/[:\-–]/),a=parseInt(s[0]),b=parseInt(s[1]);return '<div class="bm"><div class="'+(a>b?'w':'')+'"><span>'+esc(x.team1||'—')+'</span><b>'+(isNaN(a)?'':a)+'</b></div><div class="'+(b>a?'w':'')+'"><span>'+esc(x.team2||'—')+'</span><b>'+(isNaN(b)?'':b)+'</b></div></div>'}
+var BT=null,BN='';
+function resHtml(x){var s=SP[x.sport];return '<div class="res"><div class="rh">'+(s?s[0]+' ':'')+esc(x.date)+(x.round?' · '+esc(x.round):'')+'</div><div class="rm"><span class="tm">'+esc(x.team1||'')+'</span><b class="sc">'+esc(x.score||'– : –')+'</b><span class="tm r">'+esc(x.team2||'')+'</span></div></div>'}
+function board(){var b=$('#board');if(!b)return;if(!BT){b.hidden=true;return}var d=BT-new Date();if(d<=0){b.hidden=true;return}b.hidden=false;var s=Math.floor(d/1000),dd=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),ss=s%60;function p(n){return n<10?'0'+n:''+n}var tg=L==='tg';
+b.innerHTML='<div class="bl">'+(tg?'ТАБЛО · ТО ОҒОЗИ ТУРНИР':'ТАБЛО · ДО НАЧАЛА ТУРНИРА')+'</div><div class="bt">'+esc(BN)+'</div><div class="bd"><div><b>'+p(dd)+'</b><i>'+(tg?'РӮЗ':'ДНЕЙ')+'</i></div><div><b>'+p(h)+'</b><i>'+(tg?'СОАТ':'ЧАС')+'</i></div><div><b>'+p(m)+'</b><i>'+(tg?'ДАҚ':'МИН')+'</i></div><div><b>'+p(ss)+'</b><i>'+(tg?'СОНИЯ':'СЕК')+'</i></div></div>'}
 function render(){
 var news=D.filter(function(x){return x.type==='news'}).sort(function(a,b){return pd(b.date)-pd(a.date)});
 var now=new Date();now.setHours(0,0,0,0);
@@ -219,6 +292,14 @@ $('#fl').innerHTML=['']. concat(used).map(function(k){return '<button data-f="'+
 A('#fl button').forEach(function(b){b.onclick=function(){S=b.dataset.f;render()}});
 var n=news.filter(function(x){return !S||x.sport===S});
 $('#nl').innerHTML=n.map(function(x){var s=SP[x.sport];return '<a class="n"'+(x.to?' data-to="'+x.to+'" style="cursor:pointer"':'')+'><div class="th" style="background:linear-gradient(135deg,#2a58c4,#0a1f4f)">'+(s?s[0]:'🏆')+'</div><div><time>'+esc(x.date)+'</time><h4>'+esc(T(x))+'</h4></div></a>'}).join('');
+var mm=D.filter(function(x){return x.type==='match'}),mh='';
+function mkey(x){var q=(x.time||'').match(/(\d{1,2}):(\d{2})/);return +pd(x.date)+(q?(+q[1]*60+ +q[2])*60000:0)}
+if(!mm.length){mh='<div class="empty">'+(L==='tg'?'Ҷадвал пас аз қуръакашӣ пайдо мешавад':'Расписание появится после жеребьёвки')+'</div>'}
+else if(MV==='s'){var cd='';mm.slice().sort(function(a,b){return mkey(a)-mkey(b)}).forEach(function(x){if(x.date!==cd){cd=x.date;mh+='<div class="mdate">'+esc(cd)+'</div>'}mh+='<div class="mt"><b>'+esc(x.time||'')+'</b><span>'+esc(x.team1||'')+' — '+esc(x.team2||'')+'</span>'+(x.score?'<em>'+esc(x.score)+'</em>':'')+(x.round?'<i>'+esc(x.round)+'</i>':'')+'</div>'})}
+else{var rd=[],mp={};mm.forEach(function(x){var r=x.round||'—';if(!mp[r]){mp[r]=[];rd.push(r)}mp[r].push(x)});mh='<div class="bk">'+rd.map(function(r){return '<div class="col"><div class="ch">'+esc(r)+'</div>'+mp[r].map(bm).join('')+'</div>'}).join('')+'</div>'}
+$('#ms').innerHTML=mh;
+var bx=D.filter(function(x){return x.type==='tour'&&x.board});BT=null;if(bx.length){var q=bx[0],dm=(q.date||'').split('.'),tm=((q.time||'').match(/(\d{1,2}):(\d{2})/)||[0,'00','00']);if(dm.length==3){BT=new Date(dm[2]+'-'+dm[1].padStart(2,'0')+'-'+dm[0].padStart(2,'0')+'T'+String(tm[1]).padStart(2,'0')+':'+tm[2]+':00+03:00');BN=T(q);if(isNaN(BT))BT=null}}board();
+var rr=D.filter(function(x){return x.type==='result'}).sort(function(a,b){return pd(b.date)-pd(a.date)});$('#rs').innerHTML=rr.length?rr.map(resHtml).join(''):'<div class="empty">'+(L==='tg'?'Натиҷаҳо пас аз бозиҳо пайдо мешаванд':'Результаты появятся после матчей')+'</div>';
 $('#em0').hidden=n.length>0;A('#nl [data-to]').forEach(function(a){a.onclick=function(){tab(a.dataset.to)}});
 var none='<div class="empty">'+(L==='tg'?'Чорабинии наздик нест':'Ближайших событий пока нет')+'</div>';
 $('#tl').innerHTML=tours.length?tours.map(tourHtml).join(''):none;
@@ -235,7 +316,10 @@ A('[data-go]').forEach(function(b){b.onclick=function(){tab(b.dataset.go)}});
 A('.lg button').forEach(function(b){b.onclick=function(){lang(b.dataset.l)}});
 A('.chips[aria-label="Sports"] button').forEach(function(b){b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';S=on?b.dataset.s:'';A('.chips[aria-label="Sports"] button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed',on);render();if(on)tab(1)}});
 var lb=document.createElement('div');lb.className='lb';lb.innerHTML='<img alt="">';document.body.appendChild(lb);lb.onclick=function(){lb.classList.remove('on')};document.addEventListener('click',function(e){var i=e.target;if(i.tagName==='IMG'&&(i.classList.contains('poster')||i.closest('.gal'))){lb.firstChild.src=i.src;lb.classList.add('on')}});
-$('#gal').addEventListener('scroll',cnt);cnt();
+$('#gal').addEventListener('scroll',cnt);cnt();document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-act]');if(!b)return;var x=D[+b.dataset.k];if(!x)return;if(b.dataset.act==='cal')calFor(x);else shareIt(x)});
+A('#seg button').forEach(function(b){b.onclick=function(){MV=b.dataset.v;A('#seg button').forEach(function(y){y.setAttribute('aria-pressed',y===b)});render()}});
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(function(){})}
+setInterval(board,1000);
 render();
 if(SHEET_URL){fetch(SHEET_URL).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){var d=csv(t);if(d.length){D=d;render()}}).catch(function(){})}
 })();
